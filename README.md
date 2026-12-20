@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 
-**[🌐 Live app](https://fog-proof-wedding-pickups.amplify.app/)** · **[🎬 Demo video](#)** · **[📋 Build plan](PLAN.md)**
+**[🌐 Live app](https://fog-proof-wedding-pickups.amplify.app/)** · **[🎬 Demo video](#)** 
 
 *"Lene Aa Rahe Hain" means "we're coming to pick you up".*
 Built for the **AWS WeMakeDevs Winter Hacks**.
