@@ -37,7 +37,7 @@ const STEPS = [
   { icon: CloudFog, disc: 'bg-mist', title: 'A delay arrives', copy: 'A guest types it in plain Hindi, English or Hinglish, or a live train check reports it.' },
   { icon: Route, disc: 'bg-marigold', title: 'A new plan appears', copy: 'Elders first, cars reused, and a cab suggestion when a car cannot make it in time.' },
   { icon: BadgeCheck, disc: 'bg-sage', title: 'You approve', copy: 'Nothing changes for drivers until the coordinator says yes.' },
-  { icon: MessageSquareText, disc: 'bg-rose', title: 'The driver knows', copy: 'One big button and one message in Hindi. A started trip never changes.', picture: true },
+  { icon: MessageSquareText, disc: 'bg-rose', title: 'The driver knows', copy: 'One big button and one message in Hindi. A started trip never changes.' },
 ]
 
 const ROLES = [
@@ -217,11 +217,6 @@ export default function Landing() {
                     </div>
                     <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.01em] text-ink">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.copy}</p>
-                    {s.picture && (
-                      <div className="mt-4 h-24 overflow-hidden rounded-xl">
-                        <Photo asset="lantern-hall" className="size-full object-cover object-[50%_60%]" />
-                      </div>
-                    )}
                   </Ticket>
                 </Reveal>
               ))}
@@ -296,10 +291,9 @@ export default function Landing() {
         </section>
 
         {/* H. Closing scene */}
-        <section className="relative flex h-[420px] items-center justify-center overflow-hidden px-5 md:h-[560px]">
-          <Photo asset="garden-party" className="absolute inset-0 size-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, #F3EBDD, transparent 30%)' }} />
-          <Reveal className="relative">
+        <section className="flex flex-col items-center gap-8 px-5 py-12 md:py-16">
+          <Photo asset="garden-party" className="mx-auto block h-auto max-h-[640px] w-full max-w-[736px] rounded-3xl object-contain object-center" />
+          <Reveal className="flex w-full justify-center">
             <div className="flex max-w-md flex-col items-center rounded-3xl bg-paper/80 p-8 text-center backdrop-blur">
               <h2 className={h2}>Everyone at the wedding, on time.</h2>
               <LinkButton to="/coordinator" className="mt-6">Try the coordinator view</LinkButton>
