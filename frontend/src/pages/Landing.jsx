@@ -41,9 +41,9 @@ const STEPS = [
 ]
 
 const ROLES = [
-  { name: 'Guest', copy: 'Tell us your train is late, or upload your ticket.', to: '/guest', cta: 'Open guest page', art: 'umbrella' },
-  { name: 'Coordinator', copy: 'Compare the old plan and the new one. Approve with one tap.', to: '/coordinator', cta: 'Open coordinator', art: 'bulbs' },
-  { name: 'Driver', copy: 'See your next pickup and start the trip.', to: '/driver/C1', cta: 'Open driver page', art: 'lanterns' },
+  { name: 'Guest', copy: 'Tell us your train is late, or upload your ticket.', to: '/guest', cta: 'Open guest page', art: 'people-guest' },
+  { name: 'Coordinator', copy: 'Compare the old plan and the new one. Approve with one tap.', to: '/coordinator', cta: 'Open coordinator', art: 'waiter-coordinator' },
+  { name: 'Driver', copy: 'See your next pickup and start the trip.', to: '/driver/C1', cta: 'Open driver page', art: 'car-driver' },
 ]
 
 const RULES = [
@@ -67,15 +67,17 @@ const TILES = [
 ]
 
 function RoleArt({ kind }) {
-  const hover = 'origin-top group-hover:[animation:sway_1.4s_ease-in-out_1]'
-  if (kind === 'umbrella') {
-    return (
-      <div className="h-40 w-32 overflow-hidden rounded-t-[999px] border border-ink/10 transition-transform duration-500 group-hover:-translate-y-1">
-        <Photo asset="invite-umbrella" className="size-full object-cover object-[30%_50%]" />
-      </div>
-    )
-  }
-  return <Ornament asset={kind} maxWidth={kind === 'bulbs' ? 76 : 112} className={cn(kind === 'bulbs' ? 'w-[76px]' : 'w-28', hover)} />
+  return (
+    <img
+      src={`/roles/${kind}.jpeg`}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      className="h-44 w-full rounded-lg object-contain transition-transform duration-500 group-hover:-translate-y-1"
+    />
+  )
 }
 
 export default function Landing() {
