@@ -132,6 +132,8 @@ Every service has one clear job, and was chosen because it fits that job better 
 | **Amazon CloudWatch Logs** | Function logs for debugging. Logs hold no personal data, keys or message text. | Built in, zero setup. |
 | **AWS SAM + CloudFormation** | `backend/template.yaml` defines the whole backend. `sam build` and `sam deploy` create everything in `ap-south-1` (Mumbai). | Infrastructure as code: one file, repeatable deploys, and `sam delete` cleans up completely. |
 
+**Note on AI services:** we planned to use Amazon Bedrock (delay reading) and Amazon Textract (ticket reading). Our hackathon account is on the AWS Free plan, which limits access to those services, so delay reading is rule-based, with an optional model path, and ticket reading is left for the next version.
+
 **Open source used:** AWS SAM CLI for build and deploy, and Strands Agents as an optional model path for messages the rules can't read.
 
 ### Design decisions we're proud of
@@ -204,7 +206,7 @@ All responses are JSON with CORS. Errors look like `{"error": "message"}`. Examp
 | `GET /drivers/{id}` | A car's jobs, sorted by pickup time |
 | `POST /trips/{id}/start` | Lock a trip |
 | `POST /demo/reset` | Restore the sample wedding |
-| `POST /tickets` | Ticket reading (in progress) |
+| `POST /tickets` | Ticket reading (not enabled, see below) |
 | `POST /guests/{id}/train` | Save a guest's train number and date |
 
 ---
@@ -333,7 +335,7 @@ PLAN.md      Build plan and spec
 ## 🗺️ What's next
 
 - Sign-in with Amazon Cognito and Cedar permission rules, so only the coordinator can approve
-- Ticket photo reading with Amazon Textract, to fill in train details automatically
+- Ticket photo reading with Amazon Textract, to fill in train details automatically. The ticket upload is designed and the endpoint is in place, but our hackathon account runs on the AWS Free plan, which restricts access to Textract and Amazon Bedrock, so we could not enable them. On a paid plan this is a small addition
 - Hindi driver messages, with Amazon Polly voice
 - Real road travel times instead of a fixed 30 minutes
 - More weddings, more stations
